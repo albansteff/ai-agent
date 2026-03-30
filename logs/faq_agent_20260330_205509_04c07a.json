@@ -1,0 +1,206 @@
+{
+  "agent_name": "faq_agent",
+  "system_prompt": [
+    "\nYou are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.\n"
+  ],
+  "provider": "openrouter",
+  "model": "stepfun/step-3.5-flash:free",
+  "tools": [
+    "text_search"
+  ],
+  "messages": [
+    {
+      "parts": [
+        {
+          "content": "Where can I find the course certificate, and when will it be available after grading?",
+          "timestamp": "2026-03-30T20:55:01.334008+00:00",
+          "part_kind": "user-prompt"
+        }
+      ],
+      "timestamp": "2026-03-30T20:55:01.334008+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "a3461e67-0c7c-4705-9caa-5f4d5cf4e474",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "The user is asking about where to find the course certificate and when it will be available after grading. This is a common question about course logistics. I should search the course materials to find information about certificates.\n\nLet me use the text_search function to look for relevant information.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "content": "I'll search for information about course certificates and their availability.",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "text"
+        },
+        {
+          "tool_name": "text_search",
+          "args": "{\"query\": \"course certificate when available after grading\"}",
+          "tool_call_id": "call_894f7bf381c24c8cb092138f",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "tool-call"
+        }
+      ],
+      "usage": {
+        "input_tokens": 356,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 96,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 78,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:55:04.127265+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "tool_calls",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:55:01+00:00"
+      },
+      "provider_response_id": "gen-1774904101-i8cKAIdnHLVXRedCfagN",
+      "finish_reason": "tool_call",
+      "run_id": "a3461e67-0c7c-4705-9caa-5f4d5cf4e474",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "tool_name": "text_search",
+          "content": [
+            {
+              "id": "6314bc3029",
+              "images": [
+                {
+                  "description": "image #1",
+                  "id": "image_1",
+                  "path": "images/data-engineering-zoomcamp/image_1813f02b.png"
+                }
+              ],
+              "question": "How do I get my certificate?",
+              "sort_order": 46,
+              "content": "There'll be an announcement in Telegram and the course channel for:\n\n- Checking that your full name is displayed correctly on the Certificate (see Editing course profile on the Course Management webpage).\n- Notifying when the grading is completed.\n\nYou will find it in your course profile (you need to be\nlogged it). \n\nFor 2025 the link to the course profile is this:\n\n`https://courses.datatalks.club/de-zoomcamp-2025/enrollment`\n\nFor other editions, change \"2025\" to your edition.\n\nAfter the second announcement, follow instructions in [certificates.md](https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/certificates.md) on how to generate the Certificate document yourself.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/general/046_6314bc3029_how-do-i-get-my-certificate.md"
+            },
+            {
+              "id": "900f60fd25",
+              "question": "Certificate - Can I follow the course in a self-paced mode and get a certificate?",
+              "sort_order": 15,
+              "content": "No, you can only get a certificate if you finish the course with a \u201clive\u201d cohort. We don't award certificates for the self-paced mode. The reason is you need to peer-review capstone(s) after submitting a project. You can only peer-review projects at the time the course is running.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/general/015_900f60fd25_certificate-can-i-follow-the-course-in-a-self-pace.md"
+            },
+            {
+              "id": "068529125b",
+              "question": "Course - Can I follow the course after it finishes?",
+              "sort_order": 8,
+              "content": "Yes, we will keep all the materials available, so you can follow the course at your own pace after it finishes.\n\nYou can also continue reviewing the homeworks and prepare for the next cohort. You can also start working on your final capstone project.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/general/008_068529125b_course-can-i-follow-the-course-after-it-finishes.md"
+            },
+            {
+              "id": "9e508f2212",
+              "question": "Course: When does the course start?",
+              "sort_order": 1,
+              "content": "The next cohort starts January 12th, 2026. More info at [DTC](https://datatalks.club/blog/guide-to-free-online-courses-at-datatalks-club.html).\n\n- Register before the course starts using this [link](https://airtable.com/shr6oVXeQvSI5HuWD).\n- Join the [course Telegram channel with announcements](https://t.me/dezoomcamp).\n- Don\u2019t forget to register in DataTalks.Club's Slack and [join](https://datatalks.club/docs/general/slack/) the channel.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/general/001_9e508f2212_course-when-does-the-course-start.md"
+            },
+            {
+              "id": "3774a79c13",
+              "question": "Certificate: Do I need to do the homeworks to get the certificate?",
+              "sort_order": 14,
+              "content": "No, as long as you complete the peer-reviewed capstone projects on time, you can receive the certificate. You do not need to do the homeworks if you join late, for example.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/general/014_3774a79c13_certificate-do-i-need-to-do-the-homeworks-to-get-t.md"
+            }
+          ],
+          "tool_call_id": "call_894f7bf381c24c8cb092138f",
+          "metadata": null,
+          "timestamp": "2026-03-30T20:55:04.133293+00:00",
+          "outcome": "success",
+          "part_kind": "tool-return"
+        }
+      ],
+      "timestamp": "2026-03-30T20:55:04.133293+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "a3461e67-0c7c-4705-9caa-5f4d5cf4e474",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "Great! I found very relevant information about certificates. The search results provide clear answers to both parts of the user's question:\n\n1. **Where to find the certificate**: It will be available in your course profile (you need to be logged in). For 2025, the link is `https://courses.datatalks.club/de-zoomcamp-2025/enrollment`. For other editions, change \"2025\" to your edition.\n\n2. **When it will be available after grading**: There will be an announcement in Telegram and the course channel when grading is completed. After that announcement, you follow instructions in certificates.md to generate the certificate document yourself.\n\nLet me provide a comprehensive answer based on this information.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "content": "Based on the course materials, here's what you need to know about the course certificate:\n\n## Where to find the certificate\nYou'll find your certificate in your **course profile** (you need to be logged in). \n\n- For 2025 cohort: `https://courses.datatalks.club/de-zoomcamp-2025/enrollment`\n- For other editions: change \"2025\" to your edition year in the URL\n\n## When it becomes available\nThe certificate becomes available **after grading is completed**. The course team will make announcements in:\n- Telegram channel\n- Course channel\n\nThese announcements will notify you when:\n- Grading is finished\n- You should check that your full name is displayed correctly on the certificate (via your course profile)\n- You should generate the certificate document yourself by following instructions in the [certificates.md](https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/certificates.md) file on GitHub.\n\n**Important**: You can only get a certificate if you finished the course with a \"live\" cohort (not in self-paced mode), and you must complete the peer-reviewed capstone projects on time.",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "text"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1302,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 386,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 182,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:55:09.077307+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "stop",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:55:04+00:00"
+      },
+      "provider_response_id": "gen-1774904104-fI57IP9HBdI85Nw0nsWD",
+      "finish_reason": "stop",
+      "run_id": "a3461e67-0c7c-4705-9caa-5f4d5cf4e474",
+      "metadata": null
+    }
+  ],
+  "source": "ai-generated"
+}

@@ -1,0 +1,632 @@
+{
+  "agent_name": "faq_agent",
+  "system_prompt": [
+    "\nYou are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.\n"
+  ],
+  "provider": "openrouter",
+  "model": "stepfun/step-3.5-flash:free",
+  "tools": [
+    "text_search"
+  ],
+  "messages": [
+    {
+      "parts": [
+        {
+          "content": "My Kestra tasks are failing with authentication errors. What steps should I take to resolve this?",
+          "timestamp": "2026-03-30T20:55:25.751952+00:00",
+          "part_kind": "user-prompt"
+        }
+      ],
+      "timestamp": "2026-03-30T20:55:25.751952+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "The user is asking about Kestra tasks failing with authentication errors. I should search the course materials for information about Kestra authentication issues and their resolution.\n\nLet me perform a search to find relevant information.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "tool_name": "text_search",
+          "args": "{\"query\": \"Kestra tasks failing authentication errors\"}",
+          "tool_call_id": "call_5be6ed1ac0b246c6894de38d",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "tool-call"
+        }
+      ],
+      "usage": {
+        "input_tokens": 358,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 70,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 61,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:55:27.252906+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "tool_calls",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:55:25+00:00"
+      },
+      "provider_response_id": "gen-1774904125-r59eNRlUjpnrzvFF6GAQ",
+      "finish_reason": "tool_call",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "tool_name": "text_search",
+          "content": [
+            {
+              "id": "70722b98b6",
+              "question": "Why can a Kestra workflow show successful upstream tasks even when downstream tasks fail?",
+              "sort_order": 9,
+              "content": "Kestra executes tasks independently according to defined dependencies. A task is marked successful if its own execution completes without error, regardless of downstream failures. This makes it possible to inspect intermediate outputs and logs (such as file size computation) even if later database or merge steps fail.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/009_70722b98b6_kestra-upstream-downstream-success.md"
+            },
+            {
+              "id": "bcc6781b6e",
+              "question": "How do I launch Kestra?",
+              "sort_order": 3,
+              "content": "To launch Kestra, follow these instructions:\n\n### For Linux\n\nStart Docker with the following command:\n\n```bash\ndocker run \\\n  --pull=always \\\n  --rm \\\n  -it \\\n  -p 8080:8080 \\\n  --user=root \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v /tmp:/tmp \\\n  kestra/kestra:latest server local\n```\n\nOnce it is running, you can log in to the dashboard at `localhost:8080`.\n\n### For Windows\n\nRefer to the Kestra GitHub repository for detailed instructions: [https://github.com/kestra-io/kestra](https://github.com/kestra-io/kestra)\n\n\nSample `docker-compose` for Kestra:\n\n```yaml\nkestra:\n  build: .\n  image: kestra/kestra:latest\n  container_name: kestra\n  user: \"0:0\"\n  environment:\n    DOCKER_HOST: tcp://host.docker.internal:2375  # for Windows\n    KESTRA_CONFIGURATION: |\n      kestra:\n        repository:\n          type: h2\n        queue:\n          type: memory\n        storage:\n          type: local\n          local:\n            basePath: /app/storage\n        tasks:\n          tmp-dir:\n            path: /app/tmp\n        plugins:\n          repositories:\n            - id: central\n              type: maven\n              url: [repo.maven.apache.org](https://repo.maven.apache.org/maven2)\n          definitions:\n            - io.kestra.plugin.core:core:latest\n            - io.kestra.plugin.scripts:python:1.3.4\n            - io.kestra.plugin.http:http:latest\n    KESTRA_TASKS_TMP_DIR_PATH: /app/tmp\n  ports:\n    - \"8080:8080\"\n  volumes:\n    - //var/run/docker.sock:/var/run/docker.sock  # Windows path\n    - /yourpath/.dbt:/app/.dbt\n    - /yourpath/kestra/plugins:/app/plugins\n    - /yourpath/kestra/workflows:/app/workflows\n    - /yourpath/kestra/storage:/app/storage\n    - /yourpath//kestra/tmp:/app/tmp\n    - /yourpath//dbt_prj:/app/workflows/dbt_project\n    - /yourpath//my-creds.json:/app/.dbt/my-creds.json\n  command: server standalone\n```",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/003_bcc6781b6e_how-do-i-launch-kestra.md"
+            },
+            {
+              "id": "e14f6a8ed9",
+              "question": "Can I run my dbt project from Kestra?",
+              "sort_order": 25,
+              "content": "Yes, you can integrate `dbt` with `Kestra` to combine dbt's transformation capabilities with Kestra's orchestration, monitoring, and Git integration. There are three main capabilities worth highlighting:\n\n- Orchestrating `dbt` runs as part of Kestra pipelines\n- Centralized monitoring and alerting for `dbt` runs via Kestra\n- Git integration for triggering and tracking dbt projects within Kestra pipelines",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/025_e14f6a8ed9_dbt-kestra-run.md"
+            },
+            {
+              "id": "9515d511ef",
+              "question": "Can I apply the GCP service account secret method to other GCP tasks in Kestra?",
+              "sort_order": 11,
+              "content": "Yes, all GCP plugins will automatically inherit the secret.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/011_9515d511ef_gcp-service-account-secret-other-tasks.md"
+            },
+            {
+              "id": "733065c175",
+              "question": "Why does Kestra need access to the Docker socket?",
+              "sort_order": 60,
+              "content": "Kestra runs many tasks inside Docker containers, and Kestra itself is responsible for starting those containers when needed. To do this, Kestra needs access to the host Docker daemon, which is exposed via the Docker socket at /var/run/docker.sock. In the official Docker Compose setup for Kestra, the container runs as root and mounts /var/run/docker.sock:/var/run/docker.sock, because the Docker Compose implementation requires root privileges to access the socket. This configuration is intended for development purposes.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/023_733065c175_why-kestra-docker-socket.md"
+            }
+          ],
+          "tool_call_id": "call_5be6ed1ac0b246c6894de38d",
+          "metadata": null,
+          "timestamp": "2026-03-30T20:55:27.257379+00:00",
+          "outcome": "success",
+          "part_kind": "tool-return"
+        }
+      ],
+      "timestamp": "2026-03-30T20:55:27.258751+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "The search results don't directly show information about Kestra tasks failing with authentication errors. The results include general information about launching Kestra, dbt integration, GCP service accounts, and Docker socket access, but not authentication error troubleshooting.\n\nLet me try a more specific search to see if there are any resources about authentication errors in Kestra.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "tool_name": "text_search",
+          "args": "{\"query\": \"Kestra authentication errors troubleshooting\"}",
+          "tool_call_id": "call_d52297e4a47e4a95a1a27e3c",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "tool-call"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1661,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 97,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 99,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:55:31.851601+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "tool_calls",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:55:27+00:00"
+      },
+      "provider_response_id": "gen-1774904127-it5kvi1LraZT6HIrf2l0",
+      "finish_reason": "tool_call",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "tool_name": "text_search",
+          "content": [
+            {
+              "id": "2d05496ddf",
+              "question": "Troubleshooting in dbt:",
+              "sort_order": 40,
+              "content": "The dbt error log contains a link to BigQuery. When you follow it, you will see your query, and the problematic line will be highlighted.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-4/040_2d05496ddf_troubleshooting-in-dbt.md"
+            },
+            {
+              "id": "bcc6781b6e",
+              "question": "How do I launch Kestra?",
+              "sort_order": 3,
+              "content": "To launch Kestra, follow these instructions:\n\n### For Linux\n\nStart Docker with the following command:\n\n```bash\ndocker run \\\n  --pull=always \\\n  --rm \\\n  -it \\\n  -p 8080:8080 \\\n  --user=root \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v /tmp:/tmp \\\n  kestra/kestra:latest server local\n```\n\nOnce it is running, you can log in to the dashboard at `localhost:8080`.\n\n### For Windows\n\nRefer to the Kestra GitHub repository for detailed instructions: [https://github.com/kestra-io/kestra](https://github.com/kestra-io/kestra)\n\n\nSample `docker-compose` for Kestra:\n\n```yaml\nkestra:\n  build: .\n  image: kestra/kestra:latest\n  container_name: kestra\n  user: \"0:0\"\n  environment:\n    DOCKER_HOST: tcp://host.docker.internal:2375  # for Windows\n    KESTRA_CONFIGURATION: |\n      kestra:\n        repository:\n          type: h2\n        queue:\n          type: memory\n        storage:\n          type: local\n          local:\n            basePath: /app/storage\n        tasks:\n          tmp-dir:\n            path: /app/tmp\n        plugins:\n          repositories:\n            - id: central\n              type: maven\n              url: [repo.maven.apache.org](https://repo.maven.apache.org/maven2)\n          definitions:\n            - io.kestra.plugin.core:core:latest\n            - io.kestra.plugin.scripts:python:1.3.4\n            - io.kestra.plugin.http:http:latest\n    KESTRA_TASKS_TMP_DIR_PATH: /app/tmp\n  ports:\n    - \"8080:8080\"\n  volumes:\n    - //var/run/docker.sock:/var/run/docker.sock  # Windows path\n    - /yourpath/.dbt:/app/.dbt\n    - /yourpath/kestra/plugins:/app/plugins\n    - /yourpath/kestra/workflows:/app/workflows\n    - /yourpath/kestra/storage:/app/storage\n    - /yourpath//kestra/tmp:/app/tmp\n    - /yourpath//dbt_prj:/app/workflows/dbt_project\n    - /yourpath//my-creds.json:/app/.dbt/my-creds.json\n  command: server standalone\n```",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/003_bcc6781b6e_how-do-i-launch-kestra.md"
+            },
+            {
+              "id": "e14f6a8ed9",
+              "question": "Can I run my dbt project from Kestra?",
+              "sort_order": 25,
+              "content": "Yes, you can integrate `dbt` with `Kestra` to combine dbt's transformation capabilities with Kestra's orchestration, monitoring, and Git integration. There are three main capabilities worth highlighting:\n\n- Orchestrating `dbt` runs as part of Kestra pipelines\n- Centralized monitoring and alerting for `dbt` runs via Kestra\n- Git integration for triggering and tracking dbt projects within Kestra pipelines",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/025_e14f6a8ed9_dbt-kestra-run.md"
+            },
+            {
+              "id": "1f4fd984f5",
+              "question": "Data type errors when ingesting with parquet files",
+              "sort_order": 49,
+              "content": "The easiest way to avoid these errors is by ingesting the relevant data in a `.csv.gz` file type. Then, do:\n\n```sql\nCREATE OR REPLACE EXTERNAL TABLE `dtc-de.trips_data_all.fhv_tripdata`\nOPTIONS (\n  format = 'CSV',\n  uris = ['gs://dtc_data_lake_dtc-de-updated/data/fhv_all/fhv_tripdata_2019-*.csv.gz']\n);\n```\n\nThis example should help you avoid data type issues for week 4.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-4/049_1f4fd984f5_data-type-errors-when-ingesting-with-parquet-files.md"
+            },
+            {
+              "id": "5db9bca6a9",
+              "question": "Getting SIGILL in JRE when running latest kestra image on Mac M4 MacOS 15.2/3",
+              "sort_order": 13,
+              "content": "SIGILL in Java Runtime Environment on MacOS M4\n\nAdd the following environment variable to your Kestra container: `-e JAVA_OPTS=\"-XX:UseSVE=0\"`:\n\n```bash\ndocker run --rm -it \\\n  --pull=always \\\n  -p 8080:8080 \\\n  --user=root \\\n  -e JAVA_OPTS=\"-XX:UseSVE=0\" \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v /tmp:/tmp \\\n  kestra/kestra:latest server local\n```\nThe same in a Docker Compose file:\n\n```yaml\nservices:\n  kestra:\n    image: kestra/kestra:latest\n    environment:\n      JAVA_OPTS: \"-XX:UseSVE=0\"\n```",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/013_5db9bca6a9_getting-sigill-in-jre-when-running-latest-kestra-i.md"
+            }
+          ],
+          "tool_call_id": "call_d52297e4a47e4a95a1a27e3c",
+          "metadata": null,
+          "timestamp": "2026-03-30T20:55:31.865871+00:00",
+          "outcome": "success",
+          "part_kind": "tool-return"
+        }
+      ],
+      "timestamp": "2026-03-30T20:55:31.867377+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "The search results still don't contain specific information about Kestra authentication errors. Let me try another search with different terms to see if there's any information about secrets, credentials, or authentication configuration in Kestra.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "tool_name": "text_search",
+          "args": "{\"query\": \"Kestra secrets credentials authentication configuration\"}",
+          "tool_call_id": "call_37f4f9f5fc584f87ad2fcf96",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "tool-call"
+        }
+      ],
+      "usage": {
+        "input_tokens": 3198,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 72,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 62,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:55:33.853927+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "tool_calls",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:55:31+00:00"
+      },
+      "provider_response_id": "gen-1774904131-XuX5E6uxRIKxlvxo2YtB",
+      "finish_reason": "tool_call",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "tool_name": "text_search",
+          "content": [
+            {
+              "id": "994ef10e79",
+              "question": "GitHub Codespaces: How to store secrets",
+              "sort_order": 8,
+              "content": "Instruction on how to store secrets that will be available in GitHub Codespaces. See [Managing your account-specific secrets for GitHub Codespaces - GitHub Docs](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces#about-secrets-for-github-codespaces).",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-1/008_994ef10e79_github-codespaces-how-to-store-secrets.md"
+            },
+            {
+              "id": "d2add610e3",
+              "question": "How do I set up credentials to run dlt in my environment (not Google Colab)?",
+              "sort_order": 9,
+              "content": "You can set up credentials for `dlt` in several ways. Here are the two most common methods:\n\n### Environment Variables (Easiest)\n\nSet credentials via environment variables. For example, to configure Google Cloud credentials. This method avoids hardcoding secrets in your code and works seamlessly with most environments.\n\n### Configuration Files (Recommended for Local Use)\n\n- Use `.dlt/secrets.toml` for sensitive credentials and `.dlt/config.toml` for non-sensitive configurations.\n- Example for Google Cloud in `secrets.toml`:\n\n```toml\n[google_cloud]\nservice_account_key = \"YOUR_SERVICE_ACCOUNT_KEY\"\n```\n\n- Place these files in the `.dlt` folder of your project.\n\n### Additional Notes:\n\n- Never commit `secrets.toml` to version control (add it to `.gitignore`).\n- Credentials can also be loaded via vaults, AWS Parameter Store, or custom setups.\n\nFor additional methods and detailed information, refer to the [official dlt documentation](https://dlthub.com/docs/general-usage/credentials/)",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/workshop-1-dlthub/009_d2add610e3_how-do-i-set-up-credentials-to-run-dlt-in-my-envir.md"
+            },
+            {
+              "id": "0b468d3cc5",
+              "question": "Why use secrets instead of embedding the JSON key in the Kestra task?",
+              "sort_order": 11,
+              "content": "Secrets prevent credential exposure and make workflows easier to manage.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/011_0b468d3cc5_why-use-secrets-instead-of-embedding-json-key.md"
+            },
+            {
+              "id": "bcc6781b6e",
+              "question": "How do I launch Kestra?",
+              "sort_order": 3,
+              "content": "To launch Kestra, follow these instructions:\n\n### For Linux\n\nStart Docker with the following command:\n\n```bash\ndocker run \\\n  --pull=always \\\n  --rm \\\n  -it \\\n  -p 8080:8080 \\\n  --user=root \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v /tmp:/tmp \\\n  kestra/kestra:latest server local\n```\n\nOnce it is running, you can log in to the dashboard at `localhost:8080`.\n\n### For Windows\n\nRefer to the Kestra GitHub repository for detailed instructions: [https://github.com/kestra-io/kestra](https://github.com/kestra-io/kestra)\n\n\nSample `docker-compose` for Kestra:\n\n```yaml\nkestra:\n  build: .\n  image: kestra/kestra:latest\n  container_name: kestra\n  user: \"0:0\"\n  environment:\n    DOCKER_HOST: tcp://host.docker.internal:2375  # for Windows\n    KESTRA_CONFIGURATION: |\n      kestra:\n        repository:\n          type: h2\n        queue:\n          type: memory\n        storage:\n          type: local\n          local:\n            basePath: /app/storage\n        tasks:\n          tmp-dir:\n            path: /app/tmp\n        plugins:\n          repositories:\n            - id: central\n              type: maven\n              url: [repo.maven.apache.org](https://repo.maven.apache.org/maven2)\n          definitions:\n            - io.kestra.plugin.core:core:latest\n            - io.kestra.plugin.scripts:python:1.3.4\n            - io.kestra.plugin.http:http:latest\n    KESTRA_TASKS_TMP_DIR_PATH: /app/tmp\n  ports:\n    - \"8080:8080\"\n  volumes:\n    - //var/run/docker.sock:/var/run/docker.sock  # Windows path\n    - /yourpath/.dbt:/app/.dbt\n    - /yourpath/kestra/plugins:/app/plugins\n    - /yourpath/kestra/workflows:/app/workflows\n    - /yourpath/kestra/storage:/app/storage\n    - /yourpath//kestra/tmp:/app/tmp\n    - /yourpath//dbt_prj:/app/workflows/dbt_project\n    - /yourpath//my-creds.json:/app/.dbt/my-creds.json\n  command: server standalone\n```",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/003_bcc6781b6e_how-do-i-launch-kestra.md"
+            },
+            {
+              "id": "fa8cbc8f40",
+              "question": "Terraform: google provider requires credentials.",
+              "sort_order": 125,
+              "content": "To ensure the sensitivity of the credentials file, use the following configuration:\n\n```hcl\nprovider \"google\" {\n  project     = var.projectId\n  credentials = file(\"${var.gcpkey}\")\n  #region      = var.region\n  zone = var.zone\n}\n```",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-1/125_fa8cbc8f40_terraform-google-provider-requires-credentials.md"
+            }
+          ],
+          "tool_call_id": "call_37f4f9f5fc584f87ad2fcf96",
+          "metadata": null,
+          "timestamp": "2026-03-30T20:55:33.858688+00:00",
+          "outcome": "success",
+          "part_kind": "tool-return"
+        }
+      ],
+      "timestamp": "2026-03-30T20:55:33.859453+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "I found some relevant information about secrets in Kestra. There's a specific question \"Why use secrets instead of embedding the JSON key in the Kestra task?\" which suggests Kestra supports secrets for authentication. Let me also search for more specific information about GCP authentication in Kestra since that's mentioned in the results.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "tool_name": "text_search",
+          "args": "{\"query\": \"Kestra GCP service account authentication errors\"}",
+          "tool_call_id": "call_cba8cb7099d749c8a5fbf727",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "tool-call"
+        }
+      ],
+      "usage": {
+        "input_tokens": 4659,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 2816,
+        "output_tokens": 96,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 85,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:55:35.990703+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "tool_calls",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:55:33+00:00"
+      },
+      "provider_response_id": "gen-1774904133-CUqg3WyYvX17VNd9Wjhm",
+      "finish_reason": "tool_call",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "tool_name": "text_search",
+          "content": [
+            {
+              "id": "06775a8677",
+              "question": "How can Kestra access service account credential?",
+              "sort_order": 8,
+              "content": "Do not directly add the content of service account credential JSON in Kestra script, especially if you are pushing to GitHub. Follow the instruction to add the service account as a secret [Configure Google Service Account](https://kestra.io/docs/how-to-guides/google-credentials#add-service-account-as-a-secret).\n\nWhen you need to use it in Kestra, you can pull it through `{{ secret('GCP_SERVICE_ACCOUNT') }}` in the `pluginDefaults`.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/008_06775a8677_how-can-kestra-access-service-account-credential.md"
+            },
+            {
+              "id": "aeaede4fd1",
+              "question": "How do I properly authenticate a Google Cloud Service Account in Kestra?",
+              "sort_order": 11,
+              "content": "Several authentication methods are available; here are some of the most straightforward approaches:\n\n### Method 1:\n\nUpdate your `docker-compose.yml` file as needed.\n\n### Method 2:\n\n1. **Store the Service Account as a Secret**  \n   Run this command, specifying the correct path to your `service-account.json` file and `.env_encoded`:\n\n   ```bash\n   # Example command: Adjust according to your environment\n   base64 /path/to/service-account.json > .env_encoded\n   ```\n\n2. **Modify `docker-compose.yml` to Include the Encoded Secrets**  \n   Insert the relevant configuration within your `docker-compose.yml`.\n\n3. **Configure Kestra Plugin Defaults**  \n   This ensures all GCP tasks use the secret automatically.\n\n4. **Verify it\u2019s Working in a Testing GCP Workflow**\n\nSee also related FAQs on updating the service account key, using secrets, and applying this method to other GCP tasks.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/011_aeaede4fd1_how-do-i-properly-authenticate-a-google-cloud-serv.md"
+            },
+            {
+              "id": "e65d3b95ab",
+              "question": "How do I update the Service Account key in Kestra?",
+              "sort_order": 11,
+              "content": "Generate a new key, re-run the Base64 command, and restart Kestra.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/011_e65d3b95ab_update-gcp-service-account-key-kestra.md"
+            },
+            {
+              "id": "06c61761df",
+              "question": "GCP: How do I create a service account key when 'service account key creation is disabled'?",
+              "sort_order": 138,
+              "content": "This error occurs when your organization has a policy that disables service account key creation. You can disable this policy using either the GCP Console or gcloud CLI.\n\n### Option 1: Using GCP Console\n\n1. Go to the [IAM dashboard](https://console.cloud.google.com/iam-admin/iam) (IAM & Admin > IAM)\n2. Press Ctrl + O and make sure you select your organization\n3. Click the \"Edit Principal\" button (pencil icon) next to your account\n4. Search for \"Organization Policy Administrator\" role, add it and click save\n5. On the left sidebar, go to [Organization Policies](https://console.cloud.google.com/iam-admin/orgpolicies/list)\n6. Look for the policy named \"Disable service account key creation\" that is active and select it\n7. Click on \"Manage policy\" then click on the drop down that says \"Enforced\", set it to \"Off\"\n8. Click \"Done\" and then the blue \"Set policy\" button\n\n### Option 2: Using gcloud CLI\n\n```bash\n# Get your organization ID\ngcloud organizations list\n\n# Get your account email\ngcloud auth list\n\n# Add policy admin role if needed\ngcloud organizations add-iam-policy-binding <ORGANIZATION_ID> \\\n  --member=\"user:<YOUR_ACCOUNT_EMAIL>\" \\\n  --role=\"roles/orgpolicy.policyAdmin\"\n\n# Delete the policy\ngcloud org-policies delete iam.disableServiceAccountKeyCreation \\\n  --organization=<ORGANIZATION_ID>\n```\n\nReference: [GCP Organization Policies](https://cloud.google.com/resource-manager/docs/secure-by-default-organizations#disable_organization_policies)",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-1/138_06c61761df_gcp-service-account-key-creation-disabled.md"
+            },
+            {
+              "id": "9515d511ef",
+              "question": "Can I apply the GCP service account secret method to other GCP tasks in Kestra?",
+              "sort_order": 11,
+              "content": "Yes, all GCP plugins will automatically inherit the secret.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/011_9515d511ef_gcp-service-account-secret-other-tasks.md"
+            }
+          ],
+          "tool_call_id": "call_cba8cb7099d749c8a5fbf727",
+          "metadata": null,
+          "timestamp": "2026-03-30T20:55:35.998527+00:00",
+          "outcome": "success",
+          "part_kind": "tool-return"
+        }
+      ],
+      "timestamp": "2026-03-30T20:55:35.999463+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "Great! I found relevant information. The search results show several questions about Kestra authentication, particularly for GCP service accounts. Let me also check if there's any information about HTTP authentication or other types of authentication errors in Kestra.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "tool_name": "text_search",
+          "args": "{\"query\": \"Kestra HTTP authentication API keys\"}",
+          "tool_call_id": "call_ef4b17f6ed5c4bc9adc584e9",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "tool-call"
+        }
+      ],
+      "usage": {
+        "input_tokens": 5889,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 4352,
+        "output_tokens": 77,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 67,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:55:41.175092+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "tool_calls",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:55:36+00:00"
+      },
+      "provider_response_id": "gen-1774904136-WqYV98JyxZ1J9WVi2BnX",
+      "finish_reason": "tool_call",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "tool_name": "text_search",
+          "content": [
+            {
+              "id": "bcc6781b6e",
+              "question": "How do I launch Kestra?",
+              "sort_order": 3,
+              "content": "To launch Kestra, follow these instructions:\n\n### For Linux\n\nStart Docker with the following command:\n\n```bash\ndocker run \\\n  --pull=always \\\n  --rm \\\n  -it \\\n  -p 8080:8080 \\\n  --user=root \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v /tmp:/tmp \\\n  kestra/kestra:latest server local\n```\n\nOnce it is running, you can log in to the dashboard at `localhost:8080`.\n\n### For Windows\n\nRefer to the Kestra GitHub repository for detailed instructions: [https://github.com/kestra-io/kestra](https://github.com/kestra-io/kestra)\n\n\nSample `docker-compose` for Kestra:\n\n```yaml\nkestra:\n  build: .\n  image: kestra/kestra:latest\n  container_name: kestra\n  user: \"0:0\"\n  environment:\n    DOCKER_HOST: tcp://host.docker.internal:2375  # for Windows\n    KESTRA_CONFIGURATION: |\n      kestra:\n        repository:\n          type: h2\n        queue:\n          type: memory\n        storage:\n          type: local\n          local:\n            basePath: /app/storage\n        tasks:\n          tmp-dir:\n            path: /app/tmp\n        plugins:\n          repositories:\n            - id: central\n              type: maven\n              url: [repo.maven.apache.org](https://repo.maven.apache.org/maven2)\n          definitions:\n            - io.kestra.plugin.core:core:latest\n            - io.kestra.plugin.scripts:python:1.3.4\n            - io.kestra.plugin.http:http:latest\n    KESTRA_TASKS_TMP_DIR_PATH: /app/tmp\n  ports:\n    - \"8080:8080\"\n  volumes:\n    - //var/run/docker.sock:/var/run/docker.sock  # Windows path\n    - /yourpath/.dbt:/app/.dbt\n    - /yourpath/kestra/plugins:/app/plugins\n    - /yourpath/kestra/workflows:/app/workflows\n    - /yourpath/kestra/storage:/app/storage\n    - /yourpath//kestra/tmp:/app/tmp\n    - /yourpath//dbt_prj:/app/workflows/dbt_project\n    - /yourpath//my-creds.json:/app/.dbt/my-creds.json\n  command: server standalone\n```",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/003_bcc6781b6e_how-do-i-launch-kestra.md"
+            },
+            {
+              "id": "e14f6a8ed9",
+              "question": "Can I run my dbt project from Kestra?",
+              "sort_order": 25,
+              "content": "Yes, you can integrate `dbt` with `Kestra` to combine dbt's transformation capabilities with Kestra's orchestration, monitoring, and Git integration. There are three main capabilities worth highlighting:\n\n- Orchestrating `dbt` runs as part of Kestra pipelines\n- Centralized monitoring and alerting for `dbt` runs via Kestra\n- Git integration for triggering and tracking dbt projects within Kestra pipelines",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/025_e14f6a8ed9_dbt-kestra-run.md"
+            },
+            {
+              "id": "91a298833a",
+              "question": "GitHub Codespaces: ERR_EMPTY_RESPONSE when accessing Kestra in Docker (this page isn\u2019t working / 127.0.0.1 didn\u2019t send any data)",
+              "sort_order": 12,
+              "content": "In Codespaces, localhost in your browser does not point to the Docker container. Kestra may be running correctly inside Docker, but you must access it through the forwarded port URL, not http://localhost:8080.\n\nWhat to do:\n- Open the Codespaces UI and go to the Ports (forwarded ports) section.\n- Ensure port 8080 (or the port Kestra is listening on) is forwarded.\n- Copy the forwarded URL for port 8080. It will look like a Codespaces-provided URL (not http://localhost:8080).\n- In your browser, navigate to that forwarded URL instead of http://localhost:8080.\n\nIf you still see ERR_EMPTY_RESPONSE:\n- Check that the Kestra container is actually running and that Kestra is listening on the configured port.\n- Check the container logs for errors.\n- If necessary, restart the Kestra container.\n\nNotes:\n- The forwarded URL is provided by Codespaces in the Ports panel.\n- Once you access via the forwarded URL, you should be able to reach Kestra as normal.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-1/012_91a298833a_codespaces-kestra-forwarded-port.md"
+            },
+            {
+              "id": "5db9bca6a9",
+              "question": "Getting SIGILL in JRE when running latest kestra image on Mac M4 MacOS 15.2/3",
+              "sort_order": 13,
+              "content": "SIGILL in Java Runtime Environment on MacOS M4\n\nAdd the following environment variable to your Kestra container: `-e JAVA_OPTS=\"-XX:UseSVE=0\"`:\n\n```bash\ndocker run --rm -it \\\n  --pull=always \\\n  -p 8080:8080 \\\n  --user=root \\\n  -e JAVA_OPTS=\"-XX:UseSVE=0\" \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v /tmp:/tmp \\\n  kestra/kestra:latest server local\n```\nThe same in a Docker Compose file:\n\n```yaml\nservices:\n  kestra:\n    image: kestra/kestra:latest\n    environment:\n      JAVA_OPTS: \"-XX:UseSVE=0\"\n```",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/013_5db9bca6a9_getting-sigill-in-jre-when-running-latest-kestra-i.md"
+            },
+            {
+              "id": "733065c175",
+              "question": "Why does Kestra need access to the Docker socket?",
+              "sort_order": 60,
+              "content": "Kestra runs many tasks inside Docker containers, and Kestra itself is responsible for starting those containers when needed. To do this, Kestra needs access to the host Docker daemon, which is exposed via the Docker socket at /var/run/docker.sock. In the official Docker Compose setup for Kestra, the container runs as root and mounts /var/run/docker.sock:/var/run/docker.sock, because the Docker Compose implementation requires root privileges to access the socket. This configuration is intended for development purposes.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-2/023_733065c175_why-kestra-docker-socket.md"
+            }
+          ],
+          "tool_call_id": "call_ef4b17f6ed5c4bc9adc584e9",
+          "metadata": null,
+          "timestamp": "2026-03-30T20:55:41.181520+00:00",
+          "outcome": "success",
+          "part_kind": "tool-return"
+        }
+      ],
+      "timestamp": "2026-03-30T20:55:41.181520+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "Based on my search results, I've found information about authentication in Kestra, particularly focusing on GCP service account authentication. However, the user's question is more general about \"Kestra tasks failing with authentication errors.\" \n\nFrom the search results, I can provide specific guidance based on the available information. Let me compile a comprehensive answer that covers:\n\n1. GCP service account configuration (most detailed information found)\n2. General secret management approach\n3. Other authentication considerations\n\nThe most relevant information I found includes:\n- How to properly set up GCP service accounts in Kestra using secrets\n- The importance of not embedding credentials directly in tasks\n- How to configure plugin defaults for automatic authentication\n- How to update service account keys\n\nLet me provide a helpful response based on this information.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "content": "Based on the course materials, here are the steps to resolve Kestra authentication errors:\n\n## Common Authentication Issues and Solutions\n\n### 1. **GCP Service Account Authentication (Most Common)**\n\nIf your Kestra tasks are failing with GCP authentication errors:\n\n**Do NOT embed service account JSON keys directly in your tasks** - this is a security risk.\n\n**Proper Solution:**\n1. **Store the service account as a secret:**\n   ```bash\n   base64 /path/to/service-account.json > .env_encoded\n   ```\n\n2. **Configure Kestra with the secret** by updating your `docker-compose.yml` to include the encrypted credentials.\n\n3. **Use plugin defaults** to automatically apply the service account to all GCP tasks:\n   ```yaml\n   pluginDefaults:\n     - type: io.kestra.plugin.gcp\n       value:\n         serviceAccount: \"{{ secret('GCP_SERVICE_ACCOUNT') }}\"\n   ```\n\n**Reference:** [Configure Google Service Account](https://kestra.io/docs/how-to-guides/google-credentials#add-service-account-as-a-secret)\n\n### 2. **Secret Management Best Practices**\n\n- Use Kestra's secret management system (`{{ secret('SECRET_NAME') }}`) instead of hardcoding credentials\n- Store sensitive files like `.dbt/my-creds.json` as mounted volumes rather than embedding them\n- All GCP plugins will automatically inherit the service account secret once configured properly\n\n### 3. **Common Pitfalls**\n\n- Incorrect service account permissions (check IAM roles)\n- Expired service account keys (update if needed)\n- Service account key creation disabled in your GCP organization (see related FAQ)\n- Missing or incorrect secret references in your workflows\n\n### 4. **Verification**\n\nAfter configuring:\n1. Test with a simple GCP workflow to verify authentication\n2. Check Kestra task logs for specific error messages\n3. Ensure the service account has the required permissions for the specific GCP services you're using\n\nIf you're experiencing authentication errors with specific services (BigQuery, Cloud Storage, etc.), make sure your service account has the appropriate roles for those services.\n\nWould you like more specific guidance for a particular type of authentication error you're encountering?",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "text"
+        }
+      ],
+      "usage": {
+        "input_tokens": 7623,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 5632,
+        "output_tokens": 626,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 232,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:55:49.251436+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "stop",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:55:41+00:00"
+      },
+      "provider_response_id": "gen-1774904141-ZFr4Iur26DB9AZVfcRFP",
+      "finish_reason": "stop",
+      "run_id": "17df6b06-6b00-423f-8ad3-7613028c523f",
+      "metadata": null
+    }
+  ],
+  "source": "ai-generated"
+}

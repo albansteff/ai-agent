@@ -1,0 +1,199 @@
+{
+  "agent_name": "faq_agent",
+  "system_prompt": [
+    "\nYou are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.\n"
+  ],
+  "provider": "openrouter",
+  "model": "stepfun/step-3.5-flash:free",
+  "tools": [
+    "text_search"
+  ],
+  "messages": [
+    {
+      "parts": [
+        {
+          "content": "Are the Office Hours sessions recorded? I can't attend live.",
+          "timestamp": "2026-03-30T20:56:00.492444+00:00",
+          "part_kind": "user-prompt"
+        }
+      ],
+      "timestamp": "2026-03-30T20:56:00.492444+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "cb42b7ed-3258-4c06-b562-1b1652729add",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "The user is asking about whether Office Hours sessions are recorded, and they mention they can't attend live. This is a common question about course logistics. I should search the course materials to find information about Office Hours recording policies.\n\nLet me perform a search for \"Office Hours recorded\" or similar terms.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "content": "I'll search the course materials to find information about Office Hours recordings.",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "text"
+        },
+        {
+          "tool_name": "text_search",
+          "args": "{\"query\": \"Office Hours recorded\"}",
+          "tool_call_id": "call_6f00694632f6455b987be740",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "tool-call"
+        }
+      ],
+      "usage": {
+        "input_tokens": 352,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 101,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 83,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:56:02.209010+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "tool_calls",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:56:00+00:00"
+      },
+      "provider_response_id": "gen-1774904160-J3hZnbod32EzXrG1e3wj",
+      "finish_reason": "tool_call",
+      "run_id": "cb42b7ed-3258-4c06-b562-1b1652729add",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "tool_name": "text_search",
+          "content": [
+            {
+              "id": "a411de5004",
+              "question": "Office Hours: I can\u2019t attend the \u201cOffice hours\u201d / workshop, will it be recorded?",
+              "sort_order": 12,
+              "content": "Yes! Every \"Office Hours\" will be recorded and available a few minutes after the live session is over; so you can view (or rewatch) whenever you want.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/general/012_a411de5004_office-hours-i-cant-attend-the-office-hours-worksh.md"
+            },
+            {
+              "id": "1da0437718",
+              "question": "Homework: how to convert the time difference of two timestamps to hours",
+              "sort_order": 53,
+              "content": "Pyspark converts the difference of two `TimestampType` values to Python's native `datetime.timedelta` object. The `timedelta` object stores the duration in terms of days, seconds, and microseconds. Each of these units must be manually converted into hours to express the total duration between the two timestamps using only hours.\n\nAnother method to achieve this is using the `datediff` SQL function. It requires the following parameters:\n\n- **Upper Date**: The closer date, e.g., `dropoff_datetime`.\n- **Lower Date**: The farther date, e.g., `pickup_datetime`.\n\nThe result is returned in days, so you can multiply the result by 24 to get the duration in hours.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/module-6/053_1da0437718_homework-how-to-convert-the-time-difference-of-two.md"
+            },
+            {
+              "id": "316180784f",
+              "question": "Course: How many hours per week am I expected to spend on this course?",
+              "sort_order": 11,
+              "content": "It depends on your background and previous experience with modules. It is expected to require about 5 - 15 hours per week.\n\nYou can also calculate it yourself using [this data](https://github.com/DataTalksClub/zoomcamp-analytics/tree/main/data/de-zoomcamp-2023) and then update this answer.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/general/011_316180784f_course-how-many-hours-per-week-am-i-expected-to-sp.md"
+            },
+            {
+              "id": "99bb0ceeb6",
+              "question": "Besides the \u201cOffice Hour\u201d which are the live zoom calls?",
+              "sort_order": 32,
+              "content": "We will probably have some calls during the Capstone period to clear some questions, but it will be announced in advance if that happens.\n\nSee [Google Calendar](https://calendar.google.com/calendar/?cid=ZXIxcjA1M3ZlYjJpcXU0dTFmaG02MzVxMG9AZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/general/032_99bb0ceeb6_besides-the-office-hour-which-are-the-live-zoom-ca.md"
+            },
+            {
+              "id": "29e58c5c37",
+              "question": "Environment: Is Python 3.9 still the recommended version to use in 2024?",
+              "sort_order": 21,
+              "content": "Yes, for simplicity and stability when troubleshooting against recorded videos.\n\nBut Python 3.10 and 3.11 should work fine.",
+              "filename": "faq-main/_questions/data-engineering-zoomcamp/general/021_29e58c5c37_environment-is-python-39-still-the-recommended-ver.md"
+            }
+          ],
+          "tool_call_id": "call_6f00694632f6455b987be740",
+          "metadata": null,
+          "timestamp": "2026-03-30T20:56:02.215298+00:00",
+          "outcome": "success",
+          "part_kind": "tool-return"
+        }
+      ],
+      "timestamp": "2026-03-30T20:56:02.215940+00:00",
+      "instructions": "You are a helpful assistant for a course. \n\nUse the search tool to find relevant information from the course materials before answering questions.\n\nIf you can find specific information through search, use it to provide accurate answers.\nIf the search doesn't return relevant results, let the user know and provide general guidance.",
+      "kind": "request",
+      "run_id": "cb42b7ed-3258-4c06-b562-1b1652729add",
+      "metadata": null
+    },
+    {
+      "parts": [
+        {
+          "content": "Great! The search returned a very relevant result. The first result is exactly what the user is asking about:\n\nQuestion: \"Office Hours: I can't attend the 'Office hours' / workshop, will it be recorded?\"\nAnswer: \"Yes! Every 'Office Hours' will be recorded and available a few minutes after the live session is over; so you can view (or rewatch) whenever you want.\"\n\nThis is perfect. The answer is clear and directly addresses the user's concern. I should provide this information to the user.",
+          "id": null,
+          "signature": null,
+          "provider_name": "openrouter",
+          "provider_details": {
+            "format": "unknown",
+            "index": 0,
+            "type": "reasoning.text"
+          },
+          "part_kind": "thinking"
+        },
+        {
+          "content": "Yes! All Office Hours sessions are recorded and will be available a few minutes after the live session ends. You can watch them at any time, even if you can't attend live. So don't worry - you'll be able to catch up on all the content!",
+          "id": null,
+          "provider_name": null,
+          "provider_details": null,
+          "part_kind": "text"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1245,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 165,
+        "input_audio_tokens": 0,
+        "cache_audio_read_tokens": 0,
+        "output_audio_tokens": 0,
+        "details": {
+          "is_byok": false,
+          "audio_tokens": 0,
+          "reasoning_tokens": 127,
+          "image_tokens": 0
+        }
+      },
+      "model_name": "stepfun/step-3.5-flash:free",
+      "timestamp": "2026-03-30T20:56:06.514504+00:00",
+      "kind": "response",
+      "provider_name": "openrouter",
+      "provider_url": "https://openrouter.ai/api/v1",
+      "provider_details": {
+        "finish_reason": "stop",
+        "downstream_provider": "StepFun",
+        "upstream_inference_cost": 0.0,
+        "is_byok": false,
+        "timestamp": "2026-03-30T20:56:02+00:00"
+      },
+      "provider_response_id": "gen-1774904162-nwM7owtFuqRPsM2o1YI2",
+      "finish_reason": "stop",
+      "run_id": "cb42b7ed-3258-4c06-b562-1b1652729add",
+      "metadata": null
+    }
+  ],
+  "source": "ai-generated"
+}
